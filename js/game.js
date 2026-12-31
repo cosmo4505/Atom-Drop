@@ -56,6 +56,7 @@ export class Game {
     b.w = (this.rng() - 0.5) * 2;
     this.bodies.push(b);
     this.cur = this.queue.shift(); this.queue.push({ tier: this.roll() });
+    if (!c.wild) { this.seen.add(c.tier); this.topTier = Math.max(this.topTier, c.tier); }
     this.cool = COOLDOWN; this.drops++;
     this.emit('drop', { tier: c.tier });
     this.aim(this.x);
