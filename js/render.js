@@ -205,7 +205,7 @@ export class Renderer {
     const t = this.t, px = s * dpr;
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.back, 0, 0);
     let sx = 0, sy = 0;
-    if (!fx.calm) {
+    if (!fx.calm && dt) {                            // dt is 0 while paused or drafting: hold still
       const k = fx.shake + (game.shakeT > 0 && !game.over ? 5 : 0);
       sx = (Math.random() - 0.5) * k; sy = (Math.random() - 0.5) * k;
     }

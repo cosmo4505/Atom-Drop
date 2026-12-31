@@ -7,16 +7,16 @@ export const EMIT_Y = 44;      // centre of the held atom
 
 export const TIERS = [
   null,
-  { name: 'Hydrogen',  sym: 'H',  r: 15,  color: '#27b9ee' },
-  { name: 'Helium',    sym: 'He', r: 21,  color: '#ff6aa9' },
-  { name: 'Carbon',    sym: 'C',  r: 29,  color: '#4d5b75' },
-  { name: 'Oxygen',    sym: 'O',  r: 37,  color: '#ee3b3b' },
-  { name: 'Neon',      sym: 'Ne', r: 47,  color: '#9450f2' },
-  { name: 'Silicon',   sym: 'Si', r: 58,  color: '#0fae8b' },
-  { name: 'Iron',      sym: 'Fe', r: 71,  color: '#a5553a' },
-  { name: 'Gold',      sym: 'Au', r: 85,  color: '#efb70c' },
-  { name: 'Uranium',   sym: 'U',  r: 101, color: '#6cc71c' },
-  { name: 'Supernova', sym: '',   r: 120, color: '#ff8a1c' },
+  { name: 'Hydrogen',  sym: 'H',  r: 17,  color: '#27b9ee' },
+  { name: 'Helium',    sym: 'He', r: 24,  color: '#ff6aa9' },
+  { name: 'Carbon',    sym: 'C',  r: 32,  color: '#4d5b75' },
+  { name: 'Oxygen',    sym: 'O',  r: 41,  color: '#ee3b3b' },
+  { name: 'Neon',      sym: 'Ne', r: 53,  color: '#9450f2' },
+  { name: 'Silicon',   sym: 'Si', r: 65,  color: '#0fae8b' },
+  { name: 'Iron',      sym: 'Fe', r: 80,  color: '#a5553a' },
+  { name: 'Gold',      sym: 'Au', r: 95,  color: '#efb70c' },
+  { name: 'Uranium',   sym: 'U',  r: 113, color: '#6cc71c' },
+  { name: 'Supernova', sym: '',   r: 134, color: '#ff8a1c' },
 ];
 export const MAX_TIER = 10;
 export const SPAWN_WEIGHTS = [0, 30, 26, 22, 14, 8]; // only tiers 1-5 come out of the emitter

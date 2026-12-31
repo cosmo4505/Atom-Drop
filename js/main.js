@@ -74,7 +74,7 @@ function openDraft() {
     return `<button class="perk${k.active ? ' act' : ''}" data-card="${i}"><span class="sym">${k.sym}</span><em>${kind}</em><strong>${k.name}</strong><p>${k.desc}</p></button>`;
   }).join('');
   $('#draft').classList.add('locked'); lockT = 0.4;  // a drop tap must never pick a card by accident
-  setMode('draft'); audio.play('draft');
+  fx.shake = 0; setMode('draft'); audio.play('draft');
 }
 function choose(i) {
   if (mode !== 'draft' || lockT > 0 || !cards[i]) return;

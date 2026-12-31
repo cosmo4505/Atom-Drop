@@ -23,7 +23,7 @@ export class Game {
 
   lv(id) { return this.perks[id] || 0; }
   get bodies() { return this.world.bodies; }
-  get need() { return 40 + 12 * this.level; }
+  get need() { return 40 + 18 * this.level; }
   get grace() { return GRACE + 1.5 * this.lv('stable'); }
   get countdown() { return this.danger >= this.grace ? Math.max(0, COUNTDOWN - (this.danger - this.grace)) : null; }
   get comboWindow() { return 1.5 + 0.6 * this.lv('window'); }
