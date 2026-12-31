@@ -22,7 +22,8 @@ export class World {
   clear() { this.bodies = []; this.contacts = new Map(); this.stamp = 0; }
 
   // force(h): applies extra accelerations. onHit(a,b,speed,x,y): new impacts.
-  // onTouch(a,b): called for every touching pair of atoms.
+  // onTouch(a,b): called in every substep for each touching pair of atoms, so a
+  // pair that hits and bounces apart within one step is still reported.
   step(dt, force, onHit, onTouch) {
     const h = dt / SUB, bs = this.bodies;
     for (const b of bs) {
@@ -33,8 +34,7 @@ export class World {
         setMass(b);
       }
     }
-    for (let s = 0; s < SUB; s++) this.sub(h, force, onHit);
-    for (const c of this.contacts.values()) if (!c.b.wall) onTouch(c.a, c.b);
+    for (let s = 0; s < SUB; s++) this.sub(h, force, onHit, onTouch);
   }
 
   touch(key, a, b, nx, ny, gap, onHit) {
@@ -48,7 +48,7 @@ export class World {
     c.nx = nx; c.ny = ny; c.gap = gap; c.stamp = this.stamp;
   }
 
-  sub(h, force, onHit) {
+  sub(h, force, onHit, onTouch) {
     const bs = this.bodies, n = bs.length;
     this.stamp++;
     const ld = Math.exp(-0.15 * h), ad = Math.exp(-2.2 * h);
@@ -65,6 +65,7 @@ export class World {
         const d2 = dx * dx + dy * dy;
         if (d2 >= R * R) continue;
         const d = Math.sqrt(d2);
+        onTouch(a, b);
         if (d > 1e-4) this.touch(a.id * 1e6 + b.id, a, b, dx / d, dy / d, d - a.r - b.r, onHit);
         else this.touch(a.id * 1e6 + b.id, a, b, 0, 1, -a.r - b.r, onHit);
       }
